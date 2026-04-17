@@ -30,7 +30,11 @@
     "storage"
   ],
   "host_permissions": [
-    "https://api.seerum.ai/*"
+    "https://api.seerum.ai/*",
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*",
+    "http://127.0.0.1:3000/*",
+    "http://localhost:3000/*"
   ],
   "icons": {
     "16": "icons/icon16.png",

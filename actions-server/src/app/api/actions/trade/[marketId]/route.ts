@@ -18,6 +18,8 @@ const USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 
 export const OPTIONS = async () => new Response(null, { headers });
 
+export const dynamic = 'force-dynamic';
+
 export const GET = async (
     req: Request,
     { params }: { params: Promise<{ marketId: string }> }
@@ -25,7 +27,7 @@ export const GET = async (
     const { marketId } = await params;
 
     // Look up market info from our backend
-    const marketRes = await fetch(`${BACKEND_URL}/market/${marketId}`);
+    const marketRes = await fetch(`${BACKEND_URL}/market/${marketId}`, { cache: 'no-store' });
     if (!marketRes.ok) {
         return Response.json({ message: "Market not found" }, { status: 404, headers });
     }

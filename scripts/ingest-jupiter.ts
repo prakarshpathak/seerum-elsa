@@ -10,7 +10,7 @@ const JUP_API = "https://api.jup.ag/prediction/v1";
 const JUP_API_KEY = process.env.JUP_API_KEY || "5f6da690-eb02-4aed-858b-3c034f0b490d";
 const VOLUME_THRESHOLD = 5_000; // $5K volume (Jupiter volume is in micro-USD / 1e6)
 const PAGE_SIZE = 20; // Jupiter max per page
-const CONCURRENCY = 5; // Parallel page fetches
+const CONCURRENCY = 1; // Parallel page fetches
 const MAX_ZERO_PAGES = 3; // Stop after N consecutive pages with no qualifying markets
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -126,7 +126,7 @@ function warn(msg: string) {
 
 async function fetchJup(path: string): Promise<any> {
     const url = `${JUP_API}${path}`;
-    for (let attempt = 1; attempt <= 3; attempt++) {
+    for (let attempt = 1; attempt <= 8; attempt++) {
         try {
             const res = await fetch(url, {
                 headers: { "x-api-key": JUP_API_KEY },
@@ -140,10 +140,11 @@ async function fetchJup(path: string): Promise<any> {
             if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
             return await res.json();
         } catch (err: any) {
-            if (attempt === 3) throw err;
+            if (attempt === 8) throw err;
             await new Promise((r) => setTimeout(r, 1000 * attempt));
         }
     }
+    throw new Error(`Failed to fetch ${url} after max retries due to rate limits.`);
 }
 
 // ---------------------------------------------------------------------------

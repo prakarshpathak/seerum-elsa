@@ -3,7 +3,7 @@ module.exports = {
         {
             name: "actions-server",
             script: "npm",
-            args: "run start",
+            args: "run dev",
             cwd: "./actions-server",
             env: {
                 PORT: 3000,
@@ -12,7 +12,7 @@ module.exports = {
         },
         {
             name: "python-backend",
-            script: "venv/bin/uvicorn",
+            script: ".venv/bin/uvicorn",
             args: "main:app --host 0.0.0.0 --port 8000",
             cwd: "./server",
             interpreter: "none"

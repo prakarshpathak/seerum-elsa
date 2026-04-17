@@ -114,6 +114,44 @@ npm run watch    # development with auto-rebuild
 
 The extension source is in `extension/src/` (TypeScript). The build compiles to `extension/dist/`.
 
+### Local Run
+
+To run the full stack locally:
+
+1. Start the Python backend on port `8000`
+2. Start the Next actions server on port `3000`
+3. Build the extension against local URLs
+4. Load the `extension/` folder as an unpacked Chrome extension
+
+Backend:
+
+```bash
+cd server
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+Actions server:
+
+```bash
+cd actions-server
+cp .env.example .env.local
+npm install --legacy-peer-deps
+npm run dev
+```
+
+Extension:
+
+```bash
+cd extension
+npm install
+npm run build:local
+```
+
+For local x402 testing, set `X402_PAY_TO` in `actions-server/.env.local`. If you only want to test the trade flow without payment gating, leave `X402_PAY_TO` unset and the middleware will pass requests through.
+
 ### x402 Payments For Trade Execution
 
 The Next.js server in [`actions-server`](/Users/prakarshpathak/Downloads/untitled%20folder/priced-master/actions-server) now supports x402-gated execution for trade submissions:

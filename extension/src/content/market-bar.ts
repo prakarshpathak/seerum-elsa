@@ -176,8 +176,8 @@ function buildBinaryHtml(market: MarketMatch, displayTitle: string, metaParts: s
   const prob = formatProbability(market.buyYesPriceUsd, market.buyNoPriceUsd);
 
   const blinkBase = `${ACTIONS_SERVER_URL}/api/actions/trade/${market.marketId}`;
-  const yesUrl = `https://dial.to/?action=solana-action:${encodeURIComponent(blinkBase + "?amount=2000000&side=yes")}`;
-  const noUrl = `https://dial.to/?action=solana-action:${encodeURIComponent(blinkBase + "?amount=2000000&side=no")}`;
+  const yesUrl = `${blinkBase}?amount=2000000&side=yes`;
+  const noUrl = `${blinkBase}?amount=2000000&side=no`;
 
   return `
     <div class="predict-bar-collapsed">
@@ -217,8 +217,8 @@ function buildMultiHtml(markets: MarketMatch[], displayTitle: string, metaParts:
     const pct = prob ? `${prob.yes}%` : "";
 
     const blinkBase = `${ACTIONS_SERVER_URL}/api/actions/trade/${m.marketId}`;
-    const yesUrl = `https://dial.to/?action=solana-action:${encodeURIComponent(blinkBase + "?amount=2000000&side=yes")}`;
-    const noUrl = `https://dial.to/?action=solana-action:${encodeURIComponent(blinkBase + "?amount=2000000&side=no")}`;
+    const yesUrl = `${blinkBase}?amount=2000000&side=yes`;
+    const noUrl = `${blinkBase}?amount=2000000&side=no`;
 
     return `
       <div class="predict-outcome-row" data-market-id="${m.marketId}">
